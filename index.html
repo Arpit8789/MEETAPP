@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'">
+  <title>Ghost Notes</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="read">
+  <main class="shell">
+    <header class="bar">
+      <span id="mode" class="mode">READ</span>
+      <span id="hint" class="hint"></span>
+      <label class="opacity">
+        <input id="opacity" type="range" min="10" max="100" step="5">
+        <span id="opacityVal"></span>
+      </label>
+    </header>
+    <textarea id="note" spellcheck="false" readonly placeholder="Press Ctrl+Shift+E, then paste or type your notes…"></textarea>
+    <div id="grip" class="grip"></div>
+  </main>
+  <script src="renderer.js"></script>
+</body>
+</html>

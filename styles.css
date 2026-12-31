@@ -1,0 +1,85 @@
+* { box-sizing: border-box; margin: 0; }
+
+html, body {
+  height: 100%;
+  overflow: hidden;
+  background: transparent;
+  font-family: 'Segoe UI Variable', 'Segoe UI', system-ui, sans-serif;
+  color: #fff;
+}
+
+.shell {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: rgba(14, 16, 22, 0.9);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.bar {
+  -webkit-app-region: drag;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 14px;
+  font-size: 12px;
+  user-select: none;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  transition: opacity 0.2s, padding 0.2s;
+}
+
+.read .bar {
+  opacity: 0.3;
+  padding: 3px 14px;
+  font-size: 10px;
+  border-color: transparent;
+}
+
+.mode { font-weight: 700; letter-spacing: 0.1em; }
+.edit .mode { color: #7cd4ff; }
+.hint { flex: 1; color: rgba(255, 255, 255, 0.6); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+.opacity {
+  -webkit-app-region: no-drag;
+  display: none;
+  align-items: center;
+  gap: 6px;
+  color: rgba(255, 255, 255, 0.7);
+}
+.edit .opacity { display: flex; }
+.opacity input { width: 110px; accent-color: #7cd4ff; }
+
+textarea {
+  flex: 1;
+  width: 100%;
+  resize: none;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: #fff;
+  font: inherit;
+  font-size: var(--font-size, 18px);
+  line-height: 1.5;
+  padding: 14px 20px 22px;
+}
+textarea::placeholder { color: rgba(255, 255, 255, 0.35); }
+.read textarea { cursor: default; user-select: none; }
+
+textarea::-webkit-scrollbar { width: 6px; }
+textarea::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.2); border-radius: 3px; }
+
+.grip {
+  -webkit-app-region: no-drag;
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 18px;
+  height: 18px;
+  display: none;
+  cursor: nwse-resize;
+  background: linear-gradient(135deg, transparent 55%, rgba(255, 255, 255, 0.35) 55%);
+}
+.edit .grip { display: block; }

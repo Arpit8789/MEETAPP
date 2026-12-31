@@ -1,0 +1,33 @@
+{
+  "name": "ghost-notes",
+  "productName": "Ghost Notes",
+  "version": "1.0.0",
+  "description": "Screen-share-invisible, always-on-top notes overlay for Windows 11",
+  "main": "main.js",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win"
+  },
+  "devDependencies": {
+    "electron": "^45.8.3",
+    "electron-builder": "^26.18.0"
+  },
+  "build": {
+    "appId": "com.ghostnotes.app",
+    "productName": "Ghost Notes",
+    "files": ["main.js", "preload.js", "index.html", "styles.css", "renderer.js"],
+    "directories": { "output": "dist" },
+    "win": {
+      "target": [
+        { "target": "nsis", "arch": ["x64"] },
+        { "target": "portable", "arch": ["x64"] }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true
+    }
+  }
+}
