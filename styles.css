@@ -1,5 +1,7 @@
 * { box-sizing: border-box; margin: 0; }
 
+:root { --bar: 30px; --edge: 18px; }
+
 html, body {
   height: 100%;
   overflow: hidden;
@@ -21,36 +23,42 @@ html, body {
 
 .bar {
   -webkit-app-region: drag;
+  flex: 0 0 var(--bar);
   display: flex;
   align-items: center;
   gap: 10px;
-  padding: 7px 14px;
+  padding: 0 6px 0 14px;
   font-size: 12px;
   user-select: none;
   border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-  transition: opacity 0.2s, padding 0.2s;
+  transition: opacity 0.15s;
 }
 
-.read .bar {
-  opacity: 0.3;
-  padding: 3px 14px;
-  font-size: 10px;
-  border-color: transparent;
-}
+.read .bar { opacity: 0.3; font-size: 10px; border-color: transparent; }
+.read.hot .bar { opacity: 1; border-color: rgba(255, 255, 255, 0.08); }
 
 .mode { font-weight: 700; letter-spacing: 0.1em; }
 .edit .mode { color: #7cd4ff; }
 .hint { flex: 1; color: rgba(255, 255, 255, 0.6); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
-.opacity {
-  -webkit-app-region: no-drag;
-  display: none;
-  align-items: center;
-  gap: 6px;
-  color: rgba(255, 255, 255, 0.7);
-}
+.opacity, .btn { -webkit-app-region: no-drag; }
+
+.opacity { display: none; align-items: center; gap: 6px; color: rgba(255, 255, 255, 0.7); }
 .edit .opacity { display: flex; }
 .opacity input { width: 110px; accent-color: #7cd4ff; }
+
+.btn {
+  width: 24px;
+  height: 22px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.75);
+  font-size: 13px;
+  cursor: pointer;
+}
+.btn:hover { background: rgba(255, 255, 255, 0.12); color: #fff; }
+.btn.quit:hover { background: #c42b1c; }
 
 textarea {
   flex: 1;
@@ -63,23 +71,36 @@ textarea {
   font: inherit;
   font-size: var(--font-size, 18px);
   line-height: 1.5;
-  padding: 14px 20px 22px;
+  padding: 14px calc(var(--edge) + 10px) 22px 20px;
 }
 textarea::placeholder { color: rgba(255, 255, 255, 0.35); }
+textarea::-webkit-scrollbar { display: none; }
 .read textarea { cursor: default; user-select: none; }
 
-textarea::-webkit-scrollbar { width: 6px; }
-textarea::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.2); border-radius: 3px; }
+.rail {
+  position: absolute;
+  top: var(--bar);
+  right: 0;
+  bottom: var(--edge);
+  width: var(--edge);
+}
+.thumb {
+  position: absolute;
+  left: 6px;
+  right: 6px;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.25);
+  cursor: grab;
+}
+.hot .thumb { background: rgba(255, 255, 255, 0.45); left: 5px; right: 5px; }
 
 .grip {
-  -webkit-app-region: no-drag;
   position: absolute;
   right: 0;
   bottom: 0;
-  width: 18px;
-  height: 18px;
-  display: none;
+  width: var(--edge);
+  height: var(--edge);
   cursor: nwse-resize;
-  background: linear-gradient(135deg, transparent 55%, rgba(255, 255, 255, 0.35) 55%);
+  background: linear-gradient(135deg, transparent 55%, rgba(255, 255, 255, 0.3) 55%);
 }
-.edit .grip { display: block; }
+.hot .grip { background: linear-gradient(135deg, transparent 55%, rgba(255, 255, 255, 0.6) 55%); }

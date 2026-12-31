@@ -47,9 +47,36 @@ const sync = () => {
 
 const pinOnTop = () => win && !win.isDestroyed() && win.setAlwaysOnTop(true, 'screen-saver');
 
+const ZONE = { bar: 30, edge: 18 };
+let hot = false;
+let held = false;
+
+const setHot = v => {
+  if (v === hot) return;
+  hot = v;
+  win.setIgnoreMouseEvents(!v, { forward: true });
+  send('hot', v);
+};
+
+const inHotZone = () => {
+  const { x, y } = screen.getCursorScreenPoint();
+  const b = win.getBounds();
+  const lx = x - b.x;
+  const ly = y - b.y;
+  if (lx < 0 || ly < 0 || lx >= b.width || ly >= b.height) return false;
+  return ly < ZONE.bar || lx >= b.width - ZONE.edge;
+};
+
+const pollHover = () => {
+  if (win && !win.isDestroyed() && mode === 'read' && win.isVisible()) setHot(held || inHotZone());
+};
+
 const applyMode = () => {
   const edit = mode === 'edit';
+  hot = edit;
+  held = false;
   win.setIgnoreMouseEvents(!edit, { forward: true });
+  send('hot', edit);
   if (edit) {
     if (!win.isVisible()) win.showInactive();
     win.focus();
@@ -138,6 +165,7 @@ const createWindow = () => {
   });
 
   setInterval(() => win.isVisible() && pinOnTop(), 2000);
+  setInterval(pollHover, 50);
 };
 
 const trayIcon = () => {
@@ -207,6 +235,13 @@ ipcMain.on('note:update', (_, { id, text } = {}) => {
   note.text = text;
   persist();
 });
+
+ipcMain.on('pointer:hold', (_, v) => {
+  held = !!v;
+  pollHover();
+});
+ipcMain.on('window:hide', () => win.hide());
+ipcMain.on('app:quit', () => app.quit());
 
 ipcMain.on('opacity:set', (_, v) => Number.isFinite(v) && setOpacity(v));
 

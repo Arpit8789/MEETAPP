@@ -15,8 +15,11 @@
         <input id="opacity" type="range" min="10" max="100" step="5">
         <span id="opacityVal"></span>
       </label>
+      <button id="hideBtn" class="btn" title="Hide (Ctrl+Shift+H)">&#8211;</button>
+      <button id="quitBtn" class="btn quit" title="Quit (Ctrl+Shift+Q)">&#10005;</button>
     </header>
     <textarea id="note" spellcheck="false" readonly placeholder="Press Ctrl+Shift+E, then paste or type your notes…"></textarea>
+    <div id="rail" class="rail"><div id="thumb" class="thumb"></div></div>
     <div id="grip" class="grip"></div>
   </main>
   <script src="renderer.js"></script>
